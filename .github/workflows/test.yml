@@ -1,0 +1,41 @@
+# Fewer installed from this tap as people install it (brew install hazemdawahi/fewer/fewer), on
+# macOS and Linux: the programs' version, the formula's own test, brew audit, then brew uninstall
+# and brew untap. Claude Code is not on the runner and fewer install is not run: it changes
+# nothing there (Fewer's own repository tests install, update and uninstall through brew).
+name: test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  brew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_NO_ENV_HINTS: '1'
+    steps:
+      - name: Homebrew on PATH (Linux's runner has it in /home/linuxbrew/.linuxbrew, off PATH)
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: brew install hazemdawahi/fewer/fewer
+        run: brew install hazemdawahi/fewer/fewer
+      - name: the programs on PATH, from Homebrew's link
+        run: |
+          command -v fewer fewer-pack
+          fewer --version
+      - name: the formula's test (fewer --version names the formula's version)
+        run: brew test hazemdawahi/fewer/fewer
+      - name: brew audit
+        run: brew audit --strict hazemdawahi/fewer/fewer
+      - name: brew uninstall fewer, brew untap
+        run: |
+          brew uninstall fewer
+          brew untap hazemdawahi/fewer
+          if command -v fewer; then echo "fewer is still on PATH"; exit 1; fi
