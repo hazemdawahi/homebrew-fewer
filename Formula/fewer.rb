@@ -18,23 +18,23 @@ class Fewer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.16/fewer-aarch64-apple-darwin.tar.gz"
-      sha256 "7ed4f23ba8d03a12df1bb4f9393fc26da211fe507572ac59a937034ed8e01404"
+      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.17/fewer-aarch64-apple-darwin.tar.gz"
+      sha256 "02fff54cb8229b9140733b7a604042be7939e407b7a1498c8724bdc2b2ec8921"
     end
     on_intel do
-      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.16/fewer-x86_64-apple-darwin.tar.gz"
-      sha256 "99a6c1b4b9a79086c59d93f81723257ca320fb7cf3f897a43c952f294b0e1d9d"
+      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.17/fewer-x86_64-apple-darwin.tar.gz"
+      sha256 "516a388c0e71d1ca8129166b821b24b9b66f8a51c9c87d091f538ed25d46fc9d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.16/fewer-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "bdffe89c7ca334d1457d1bf7ff0c4913f5d1901a37bafd4da58993bce09d14b0"
+      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.17/fewer-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "03f4c6c71de7069baf877b5acebf464896d9971b7c9f5db56ab4269d7b7fcf1f"
     end
     on_intel do
-      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.16/fewer-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "16b7d57d714d9e776503fad37c411ce183efa1588328b0e08ed0b3d1118ee8d9"
+      url "https://github.com/hazemdawahi/fewer/releases/download/v1.2.17/fewer-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "e5aa24d44a318fbd7a824ff28e35072ed4985f324735bda103020680e9e52874"
     end
   end
 
